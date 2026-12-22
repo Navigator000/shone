@@ -96,6 +96,11 @@ char *readCL(const char *prompt) {
 			hist_idx = hist_count;
 			continue;
 		}
+		else if (c == '\t') {
+			// Pasted tabs are ignored, not completed
+			if (!inputPending())
+				completeTab(prompt, buf, &len, &cursor);
+		}
 		else if (c == 127 || c == '\b') {
 			if (cursor > 0) {
 				memmove(&buf[cursor - 1], &buf[cursor], len - cursor + 1);
