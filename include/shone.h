@@ -68,4 +68,7 @@ void onSignalReceived(int signum);
 /* src/builtins/plsmake.c */
 int builtin_plsmake(char **args);
 
+/* src/tab-completion.c */
+void completeTab(const char *prompt, char *buf, int *len, int *cursor);
+
 #endif
