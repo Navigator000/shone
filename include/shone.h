@@ -17,10 +17,12 @@
 #define GREEN "\033[32m"
 #define YELLOW "\033[33m"
 #define BLUE "\033[34m"
+#define GRAY "\033[90m" // tab-suggestion.c
 #define RESET "\033[0m"
 
 #define MAX_HISTORY 100
 #define MAX_LINE 1024
+#define MAX_MATCHES 128 // tab-completion.c, tab-suggestion.c
 
 typedef struct {
 	char *input;
@@ -69,6 +71,11 @@ void onSignalReceived(int signum);
 int builtin_plsmake(char **args);
 
 /* src/tab-completion.c */
+size_t findCompletion(const char *buf, int len, int cursor, const char **matches, size_t *typed, size_t *common);
 void completeTab(const char *prompt, char *buf, int *len, int *cursor);
+
+/* src/tab-suggestion.c */
+void showSuggestion(int column, const char *buf, int cursor);
+void clearSuggestion(void);
 
 #endif

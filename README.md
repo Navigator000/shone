@@ -49,7 +49,7 @@ plsmake main.c funcs.c as shone with release && make
 
 • **Arrow Navigation**: Command-line navigation support.
 
-• **Tab Completion**: Completes command names (shone built-ins, common POSIX utilities, sudo and pacman). Arguments and file names are not completed.
+• **Tab Completion**: Completes command names (shone built-ins, common POSIX utilities, sudo and pacman). The rest of the name is previewed in gray before you press Tab. Arguments and file names are not completed.
 
 All other commands are handled directly by the underlying Unix system.
 
