@@ -9,6 +9,8 @@ Credits to contributors:
 - nafia1337
 - maxlongartist
 - MonkeFaceMode
+- shrug26
+
 =================================================================================================
 */
 
