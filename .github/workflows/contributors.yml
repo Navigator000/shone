@@ -1,0 +1,25 @@
+name: Update Contributors
+
+on:
+  push:
+    branches:
+      - main
+      - beta
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  contrib-readme-job:
+    runs-on: ubuntu-latest
+    name: Update CONTRIBUTORS.md
+    steps:
+      - name: Contribute List
+        uses: guibranco/github-contributors-readme-action@v2.3.12
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          readme_path: CONTRIBUTORS.md
+          columns_per_row: 6
+          image_size: 80
