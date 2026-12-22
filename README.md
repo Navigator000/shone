@@ -72,3 +72,4 @@ shone is intentionally kept modular and readable so anyone can jump in and add f
 - @nafia1337 — SIGINT (Ctrl+C) signal handling
 - @MonkeFaceMode — Multi-instance history, multi-line command execution
 - @shrug26 — Tab-completion
+- @Eljees — Command Redirection fix
