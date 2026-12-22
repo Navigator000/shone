@@ -59,6 +59,7 @@ int execute_multiline(const char *input);
 /* src/redirect.c */
 int parse_redirection(char **args, Redirect *redir);
 int apply_redirection(const Redirect *redir);
+int run_redirected_builtin(char **args, int (*run)(char **));
 
 /* src/signals.c */
 int shell_prompt(void);

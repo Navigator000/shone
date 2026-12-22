@@ -100,3 +100,50 @@ int apply_redirection(const Redirect *redir) {
 		return -1;
 	return 0;
 }
+
+static int restore_descriptor(int saved, int target) {
+	if (saved < 0)
+		return 0;
+	int restored = dup2(saved, target);
+	if (restored == -1)
+		perror("shone: restore descriptor");
+	close(saved);
+	return restored == -1 ? 1 : 0;
+}
+
+int run_redirected_builtin(char **args, int (*run)(char **)) {
+	Redirect redir;
+	if (parse_redirection(args, &redir) != 0)
+		return 1;
+	if (redir.input == NULL && redir.output_mode == 0)
+		return run(args);
+
+	int saved_input = -1, saved_output = -1;
+	int status = 1;
+	if (redir.input != NULL && (saved_input = dup(STDIN_FILENO)) == -1) {
+		perror("shone: save stdin");
+		return 1;
+	}
+	if (redir.output_mode != 0) {
+		if (fflush(stdout) == EOF || (saved_output = dup(STDOUT_FILENO)) == -1) {
+			perror("shone: save stdout");
+			goto restore;
+		}
+	}
+
+	if (apply_redirection(&redir) == 0) {
+		status = run(args);
+		if (saved_output >= 0 && fflush(stdout) == EOF) {
+			perror("shone: flush redirected stdout");
+			clearerr(stdout);
+			status = 1;
+		}
+	}
+
+restore:
+	if (restore_descriptor(saved_output, STDOUT_FILENO) != 0)
+		status = 1;
+	if (restore_descriptor(saved_input, STDIN_FILENO) != 0)
+		status = 1;
+	return status;
+}

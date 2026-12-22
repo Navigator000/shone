@@ -1,34 +1,59 @@
 #include "shone.h"
 
+typedef int (*Builtin)(char **);
+
+static int builtin_sayhi(char **args) {
+	(void)args;
+	printf(BLUE "hii\n" RESET);
+	return 0;
+}
+
+static int builtin_cd(char **args) {
+	if (args[1] == NULL)
+		return chdir(getenv("HOME")) == 0 ? 0 : 1;
+	if (chdir(args[1]) == -1) {
+		printf(RED "Path not traceable\n" RESET);
+		return 1;
+	}
+	return 0;
+}
+
+static int builtin_exit(char **args) {
+	(void)args;
+	raise(SIGTERM);
+	return 0;
+}
+
+static Builtin find_builtin(const char *name) {
+	static const struct {
+		const char *name;
+		Builtin run;
+	} builtins[] = {
+		{ "sayhi", builtin_sayhi },
+		{ "cd", builtin_cd },
+		{ "plsmake", builtin_plsmake },
+		{ "history", builtin_history },
+		{ "exit", builtin_exit },
+	};
+	for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
+		if (strcmp(name, builtins[i].name) == 0)
+			return builtins[i].run;
+	}
+	return NULL;
+}
+
 int execute_command(char **args) {
 	if (args[0] == NULL)
 		return 0;
 
-	if (strcmp(args[0], "sayhi") == 0) {
-		printf(BLUE "hii\n" RESET);
-		return 0;
-	}
-	else if (strcmp(args[0], "cd") == 0) {
-		if (args[1] == NULL) {
-			return chdir(getenv("HOME")) == 0 ? 0 : 1;
+	Builtin builtin = find_builtin(args[0]);
+	if (builtin != NULL) {
+		/* Pipelines involving built-ins are outside this redirection path. */
+		for (int i = 1; args[i] != NULL; ++i) {
+			if (strcmp(args[i], "|") == 0)
+				return builtin(args);
 		}
-		else {
-			if (chdir(args[1]) == -1) {
-				printf(RED "Path not traceable\n" RESET);
-				return 1;
-			}
-			return 0;
-		}
-	}
-	else if (strcmp(args[0], "plsmake") == 0) {
-		return builtin_plsmake(args);
-	}
-	else if (strcmp(args[0], "history") == 0) {
-		return builtin_history(args);
-	}
-	else if (strcmp(args[0], "exit") == 0) {
-		raise(SIGTERM);
-		return 0;
+		return run_redirected_builtin(args, builtin);
 	}
 	else {
 		int pipe_pos = -1;
