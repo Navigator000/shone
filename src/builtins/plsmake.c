@@ -6,21 +6,42 @@ int makeFiles(char *files[], int file_count, char *flags, char *output) {
 		printf("Makefile writing failed");
 		return 1;
 	}
-	fprintf(fp, "CC = gcc\n");
-	fprintf(fp, "CFLAGS = %s\n", flags);
-	fprintf(fp, "TARGET = %s\n", output);
-	fprintf(fp, "SRC =");
-	for (int j = 0; j < file_count; j++) {
-		fprintf(fp, " %s", files[j]);
+	// for plsmake all
+	else if (files == NULL && file_count == 0){
+		fprintf(fp, "CC := gcc\n");
+		fprintf(fp, "CFLAGS := %s\n", flags);
+		fprintf(fp, "TARGET := %s\n", output);
+		fprintf(fp, "SRCS := $(shell find . -type f \\( -name \"*.c\" -o -name \"*.cpp\" \\))\n");
+		fprintf(fp, "INCS := $(addprefix -I,$(shell find . -type f \\( -name \"*.h\" -o -name \"*.hpp\" \\) -exec dirname {} + | sort -u))\n");
+		fprintf(fp, "ifneq ($(filter %%.cpp,$(SRCS)),)\n"); //for C/C++
+		fprintf(fp, "CC := g++\n");
+		fprintf(fp, "endif\n");
+		fprintf(fp, "\n\n");
+		fprintf(fp, "all: $(TARGET)\n\n");
+		fprintf(fp, "$(TARGET): $(SRCS)\n");
+		fprintf(fp, "\t$(CC) $(CFLAGS) $(INCS) $(SRCS) -o $(TARGET)\n\n");
+		fprintf(fp, "clean:\n");
+		fprintf(fp, "\trm -f $(TARGET)\n");
+		fclose(fp);
+		return 0;
 	}
-	fprintf(fp, "\n\n");
-	fprintf(fp, "all: $(TARGET)\n\n");
-	fprintf(fp, "$(TARGET): $(SRC)\n");
-	fprintf(fp, "\t$(CC) $(CFLAGS) $(SRC) -o $(TARGET)\n\n");
-	fprintf(fp, "clean:\n");
-	fprintf(fp, "\trm -f $(TARGET)\n");
-	fclose(fp);
-	return 0;
+	else{
+		fprintf(fp, "CC = gcc\n");
+		fprintf(fp, "CFLAGS = %s\n", flags);
+		fprintf(fp, "TARGET = %s\n", output);
+		fprintf(fp, "SRC =");
+		for (int j = 0; j < file_count; j++) {
+			fprintf(fp, " %s", files[j]);
+		}
+		fprintf(fp, "\n\n");
+		fprintf(fp, "all: $(TARGET)\n\n");
+		fprintf(fp, "$(TARGET): $(SRC)\n");
+		fprintf(fp, "\t$(CC) $(CFLAGS) $(SRC) -o $(TARGET)\n\n");
+		fprintf(fp, "clean:\n");
+		fprintf(fp, "\trm -f $(TARGET)\n");
+		fclose(fp);
+		return 0;
+	}
 }
 
 int builtin_plsmake(char **args) {
@@ -33,12 +54,36 @@ int builtin_plsmake(char **args) {
 		printf("Syntax: plsmake" YELLOW " [file1.c] ... [fileN.c]" GREEN " as" YELLOW " <bin>" GREEN " with" YELLOW " <flag>" RESET " (or " GREEN "with" YELLOW " <flag>" GREEN " as" YELLOW " <bin>" RESET ")\n");
 		return 0;
 	}
+	else if (args[1] != NULL && strcmp(args[1], "all") == 0){
+		if (args[2] != NULL && strcmp(args[2], "with") == 0){
+			if (args[2] == NULL){
+				printf(RED "No flag provided (hint: use flagch to see usable flags)\n" RESET);
+				return 1;
+			}
+			else{
+				if (strcmp(args[2], "safe") == 0) {
+					flags = "-Wall -Wextra -g -fsanitize=address";
+				}
+				else if (strcmp(args[2], "fast") == 0) {
+					flags = "-O2";
+				}
+				else if (strcmp(args[2], "fastdebug") == 0) {
+					flags = "-O2 -g";
+				}
+				else if (strcmp(args[2], "release") == 0) {
+					flags = "-O3 -DNDEBUG";
+				}
+				else {
+					printf(RED "Invalid flag. (hint: use flagch to see usable flags)\n" RESET);
+					return 1;
+				}
+			}
+		}
+		printf("Writing to makefile...");
+		printf("Note: Compiled binary will be named ""main"". If you wish to change this, please go to Makefile and change TARGET."); //lazy for now
+		makeFiles(NULL, 0, flags, output);
 
-	char *files[128];
-	int file_count = 0;
-	char *flags = "-Wall -Wextra -g -fsanitize=address";
-	char *output = "main";
-	int i = 1;
+	}
 
 	while (args[i] != NULL && strcmp(args[i], "with") != 0 && strcmp(args[i], "as") != 0) {
 		if (file_count < 128) {

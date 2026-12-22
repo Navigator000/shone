@@ -67,6 +67,11 @@ void onSignalReceived(int signum);
 
 /* src/builtins/plsmake.c */
 int builtin_plsmake(char **args);
+char *files[128];
+int file_count = 0;
+char *flags = "-Wall -Wextra -g -fsanitize=address";
+char *output = "main";
+int i = 1;
 
 /* src/tab-completion.c */
 void completeTab(const char *prompt, char *buf, int *len, int *cursor);
