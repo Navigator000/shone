@@ -1,9 +1,9 @@
 #include "shone.h"
 
-char *files[1028];
-int file_count = 0;
-char *flags = "-Wall -Wextra -g -fsanitize=address";
-char *output = "main";
+static char *files[1028];
+static int file_count = 0;
+static char *flags = "-Wall -Wextra -g -fsanitize=address";
+static char *output = "main";
 int i = 1;
 
 int makeFiles(char *files[], int file_count, char *flags, char *output) {
