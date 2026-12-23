@@ -15,7 +15,8 @@ static const char *commands[] = {
 	"sudo", "tail", "tee", "test", "touch", "tr", "true", "tty", "uname", "uniq",
 	"wc", "who", "xargs", NULL};
 
-#define MAX_MATCHES (sizeof(builtins) / sizeof(*builtins) + sizeof(commands) / sizeof(*commands))
+_Static_assert(sizeof(builtins) / sizeof(*builtins) + sizeof(commands) / sizeof(*commands) <= MAX_MATCHES,
+               "raise MAX_MATCHES");
 
 // True if a command name belongs at buf[start]
 static bool isCommandPosition(const char *buf, int start, bool *allow_builtins) {
@@ -58,34 +59,45 @@ static bool insertText(char *buf, int *len, int *cursor, const char *text, int n
 	return true;
 }
 
-void completeTab(const char *prompt, char *buf, int *len, int *cursor) {
-	int start = *cursor;
+size_t findCompletion(const char *buf, int len, int cursor, const char **matches, size_t *typed, size_t *common) {
+	int start = cursor;
 	while (start > 0 && strchr(WORD_BREAKS, buf[start - 1]) == NULL)
 		start--;
-	size_t n = (size_t)(*cursor - start);
+	size_t n = (size_t)(cursor - start);
 
 	// Skip empty words and a cursor in the middle of a word
 	bool allow_builtins;
-	if (n == 0 || (*cursor < *len && strchr(WORD_BREAKS, buf[*cursor]) == NULL) ||
+	if (n == 0 || (cursor < len && strchr(WORD_BREAKS, buf[cursor]) == NULL) ||
 	    !isCommandPosition(buf, start, &allow_builtins))
-		return;
+		return 0;
 
-	const char *matches[MAX_MATCHES];
 	size_t count = 0;
 	if (allow_builtins)
 		count = addMatches(matches, count, builtins, &buf[start], n);
 	count = addMatches(matches, count, commands, &buf[start], n);
 	if (count == 0)
-		return;
+		return 0;
 
 	// Length of the prefix shared by every match
-	size_t common = strlen(matches[0]);
+	size_t shared = strlen(matches[0]);
 	for (size_t i = 1; i < count; i++) {
 		size_t j = 0;
-		while (j < common && matches[i][j] == matches[0][j])
+		while (j < shared && matches[i][j] == matches[0][j])
 			j++;
-		common = j;
+		shared = j;
 	}
+
+	*typed = n;
+	*common = shared;
+	return count;
+}
+
+void completeTab(const char *prompt, char *buf, int *len, int *cursor) {
+	const char *matches[MAX_MATCHES];
+	size_t n, common;
+	size_t count = findCompletion(buf, *len, *cursor, matches, &n, &common);
+	if (count == 0)
+		return;
 
 	if (common > n && !insertText(buf, len, cursor, matches[0] + n, (int)(common - n)))
 		return;

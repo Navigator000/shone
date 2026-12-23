@@ -46,6 +46,8 @@ void refLine(const char *prompt, const char *buf, int cursor) {
 	int back = strlen(buf) - cursor;
 	if (back > 0)
 		printf("\033[%dD", back);
+	else
+		showSuggestion((int)(strlen(prompt) + strlen(buf)), buf, cursor);
 	fflush(stdout);
 }
 
@@ -81,6 +83,7 @@ char *readCL(const char *prompt) {
 		}
 
 		if (c == '\n' || c == '\r') {
+			clearSuggestion();
 			printf("\n");
 			if (!appendText(&result, &result_len, &result_cap, buf, (size_t)len) ||
 			    !appendText(&result, &result_len, &result_cap, "\n", 1)) {

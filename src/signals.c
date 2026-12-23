@@ -18,6 +18,7 @@ int shell_prompt(void) {
 void handler(int sig) {
 	(void)sig;
 	if (!child_running) {
+		clearSuggestion();
 		write(STDOUT_FILENO, "^C\n", 3);
 		shell_prompt();
 	}
