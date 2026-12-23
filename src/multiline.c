@@ -1,5 +1,4 @@
 #include "shone.h"
-#include <sys/stat.h>
 
 static int execute_args(char **args) {
 	if (args[0] == NULL)
@@ -37,65 +36,7 @@ static int execute_args(char **args) {
 	return 0;
 }
 
-static bool isExecutable(const char *path) {
-	struct stat st;
-	return stat(path, &st) == 0 && S_ISREG(st.st_mode) && access(path, X_OK) == 0;
-}
-
-static bool isCommandToken(const char *token) {
-	if (token == NULL || token[0] == '\0' || token[0] == '-')
-		return false;
-
-	static const char *plain_args[] = {"test", "[", "dir", "as", "env", "true", "false", "yes", "time", "expr", "seq", NULL};
-	for (int i = 0; plain_args[i] != NULL; i++) {
-		if (strcmp(token, plain_args[i]) == 0)
-			return false;
-	}
-
-	if (strcmp(token, "cd") == 0 || strcmp(token, "sayhi") == 0 ||
-	    strcmp(token, "plsmake") == 0 || strcmp(token, "history") == 0 ||
-	    strcmp(token, "exit") == 0)
-		return true;
-
-	if (strchr(token, '/') != NULL)
-		return isExecutable(token);
-
-	const char *path = getenv("PATH");
-	if (path == NULL)
-		return false;
-
-	const char *p = path;
-	while (true) {
-		const char *colon = strchr(p, ':');
-		size_t len = colon != NULL ? (size_t)(colon - p) : strlen(p);
-		char candidate[MAX_LINE * 2 + 2];
-		int written;
-
-		if (len == 0)
-			written = snprintf(candidate, sizeof(candidate), "./%s", token);
-		else
-			written = snprintf(candidate, sizeof(candidate), "%.*s/%s", (int)len, p, token);
-
-		if (written > 0 && (size_t)written < sizeof(candidate) && isExecutable(candidate))
-			return true;
-		if (colon == NULL)
-			break;
-		p = colon + 1;
-	}
-	return false;
-}
-
-static int runSlice(char **args, int start, int end) {
-	char *saved = args[end];
-	args[end] = NULL;
-	int status = execute_args(&args[start]);
-	args[end] = saved;
-	return status;
-}
-
 static int execute_line(char *line) {
-	bool has_operators = strpbrk(line, "&|<>") != NULL;
-
 	char *args[MAX_LINE / 2 + 1];
 	int count = 0;
 	char *token = strtok(line, " \t\"");
@@ -110,19 +51,7 @@ static int execute_line(char *line) {
 	if (count == 0)
 		return 0;
 
-	if (has_operators || strcmp(args[0], "plsmake") == 0)
-		return execute_args(args);
-
-	int status = 0;
-	int start = 0;
-	for (int i = 1; i < count; i++) {
-		if (isCommandToken(args[i])) {
-			status = runSlice(args, start, i);
-			start = i;
-		}
-	}
-	status = runSlice(args, start, count);
-	return status;
+	return execute_args(args);
 }
 
 int execute_multiline(const char *input) {
