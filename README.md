@@ -43,7 +43,7 @@ plsmake main.c funcs.c as shone with release && make
 
 • **File Redirection** (<, >, >>): Input, overwrite, and append redirection—including attached forms (>out.txt) and combined pipelines.
 
-• **Command Chaining** (&&): Run sequential commands conditionally.
+• **Command Chaining** (&&, ;): Run commands conditionally with &&, or one after another with ;.
 
 • **Signal Handling** (Ctrl+C): Cleanly interrupts running child processes without killing the shell prompt.
 

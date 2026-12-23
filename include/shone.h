@@ -58,6 +58,9 @@ int execute_command(char **args);
 /* src/multiline.c */
 int execute_multiline(const char *input);
 
+/* src/semicolon.c */
+int execute_sequence(char *line, int (*run)(char *));
+
 /* src/redirect.c */
 int parse_redirection(char **args, Redirect *redir);
 int apply_redirection(const Redirect *redir);

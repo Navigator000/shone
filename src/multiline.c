@@ -144,7 +144,7 @@ int execute_multiline(const char *input) {
 		*end = '\0';
 
 		if (line[0] != '\0')
-			status = execute_line(line);
+			status = execute_sequence(line, execute_line);
 
 		if (sep == '\0' || !isOn)
 			break;
