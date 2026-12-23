@@ -73,11 +73,11 @@ void onSignalReceived(int signum);
 
 /* src/builtins/plsmake.c */
 int builtin_plsmake(char **args);
-char *files[128];
-int file_count = 0;
-char *flags = "-Wall -Wextra -g -fsanitize=address";
-char *output = "main";
-int i = 1;
+char *files[1028];
+int file_count;
+char *flags;
+char *output;
+int i;
 
 /* src/tab-completion.c */
 size_t findCompletion(const char *buf, int len, int cursor, const char **matches, size_t *typed, size_t *common);
