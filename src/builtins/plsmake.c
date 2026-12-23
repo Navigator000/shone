@@ -1,12 +1,6 @@
 #include "shone.h"
 
-static char *files[1028];
-static int file_count = 0;
-static char *flags = "-Wall -Wextra -g -fsanitize=address";
-static char *output = "main";
-int i = 1;
-
-int makeFiles(char *files[], int file_count, char *flags, char *output) {
+static int makeFiles(char *files[], int file_count, char *flags, char *output) {
 	FILE *fp = fopen("Makefile", "w");
 	if (fp == NULL) {
 		printf("Makefile writing failed");
@@ -51,6 +45,11 @@ int makeFiles(char *files[], int file_count, char *flags, char *output) {
 }
 
 int builtin_plsmake(char **args) {
+	char *files[1028];
+	int file_count = 0;
+	char *flags = "-Wall -Wextra -g -fsanitize=address";
+	char *output = "main";
+	int i = 1;
 	if (args[1] != NULL && strcmp(args[1], "flagch") == 0) {
 		printf("predefined flags:\n");
 		printf("safe:		gcc -Wall -Wextra -g -fsanitize=address\n");
@@ -62,21 +61,21 @@ int builtin_plsmake(char **args) {
 	}
 	else if (args[1] != NULL && strcmp(args[1], "all") == 0){
 		if (args[2] != NULL && strcmp(args[2], "with") == 0){
-			if (args[2] == NULL){
+			if (args[3] == NULL){
 				printf(RED "No flag provided (hint: use flagch to see usable flags)\n" RESET);
 				return 1;
 			}
 			else{
-				if (strcmp(args[2], "safe") == 0) {
+				if (strcmp(args[3], "safe") == 0) {
 					flags = "-Wall -Wextra -g -fsanitize=address";
 				}
-				else if (strcmp(args[2], "fast") == 0) {
+				else if (strcmp(args[3], "fast") == 0) {
 					flags = "-O2";
 				}
-				else if (strcmp(args[2], "fastdebug") == 0) {
+				else if (strcmp(args[3], "fastdebug") == 0) {
 					flags = "-O2 -g";
 				}
-				else if (strcmp(args[2], "release") == 0) {
+				else if (strcmp(args[3], "release") == 0) {
 					flags = "-O3 -DNDEBUG";
 				}
 				else {
@@ -85,10 +84,10 @@ int builtin_plsmake(char **args) {
 				}
 			}
 		}
-		printf("Writing to makefile...");
-		printf("Note: Compiled binary will be named ""main"". If you wish to change this, please go to Makefile and change TARGET."); //lazy for now
+		printf("Writing to makefile...\n");
+		printf("Note: Compiled binary will be named ""main"". If you wish to change this, please go to Makefile and change TARGET.\n"); //lazy for now
 		makeFiles(NULL, 0, flags, output);
-
+		return 0;
 	}
 
 	while (args[i] != NULL && strcmp(args[i], "with") != 0 && strcmp(args[i], "as") != 0) {
