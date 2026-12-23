@@ -30,6 +30,13 @@ typedef struct {
 	char *output;
 } Redirect;
 
+typedef enum {
+	QUOTE_NONE,
+	QUOTE_SINGLE,
+	QUOTE_DOUBLE
+} QuoteState;
+
+
 extern volatile sig_atomic_t isOn;
 extern volatile sig_atomic_t child_running;
 

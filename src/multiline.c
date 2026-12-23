@@ -36,21 +36,71 @@ static int execute_args(char **args) {
 	return 0;
 }
 
-static int execute_line(char *line) {
-	char *args[MAX_LINE / 2 + 1];
+static int tokenize_line(char *line, char **args, int max_args) {
 	int count = 0;
-	char *token = strtok(line, " \t\"");
+	int read_ind = 0;
+	int write_ind = 0;
 
-	while (token != NULL && count < MAX_LINE / 2) {
-		args[count] = token;
-		count++;
-		token = strtok(NULL, " \t\"");
+	while (line[read_ind] != '\0' && count < max_args - 1) {
+		while (line[read_ind] == ' ' || line[read_ind] == '\t') {
+			read_ind++;
+		}
+		if (line[read_ind] == '\0') { // check for terminating character \0
+			break;
+		}
+		if (line[read_ind] == '#') { // check for comments
+			break;
+		}
+		args[count++] = &line[write_ind];
+		QuoteState state = QUOTE_NONE; // declare a state 0 (QUOTE_NONE, meaning no quotes found. refer to shone.h for the full enum)
+		while (line[read_ind] != '\0') {
+			char c = line[read_ind];
+			if (state == QUOTE_NONE) {
+				if (c == ' ' || c == '\t') {
+					read_ind++;
+					break;
+				}
+				if (c == '"') {
+					state = QUOTE_DOUBLE;
+					read_ind++; // strip opening quote
+					continue;
+				}
+				if (c == '\'') {
+					state = QUOTE_SINGLE;
+					read_ind++; // strip opening quote
+					continue;
+				}
+			}
+			else if (state == QUOTE_DOUBLE && c == '"') {
+				state = QUOTE_NONE;
+				read_ind++; // strip closing quote
+				continue;
+			}
+			else if (state == QUOTE_SINGLE && c == '\'') {
+				state = QUOTE_NONE;
+				read_ind++; // strip closing quote
+				continue;
+			}
+			line[write_ind++] = c;
+			read_ind++;
+		}
+		line[write_ind++] = '\0';
+
+		if (state != QUOTE_NONE) {
+			printf(RED "Syntax Error: unclosed quote\n" RESET);
+			return -1;
+		}
 	}
 	args[count] = NULL;
+	return count;
+} // never again
 
-	if (count == 0)
-		return 0;
 
+static int execute_line(char *line) {
+	char *args[MAX_LINE / 2 + 1];
+	int count = tokenize_line(line, args, MAX_LINE / 2+1);
+	if (count <= 0)
+		return count < 0 ? 1 : 0; // this shit is a ternary: [condition] ? [val if true] : [val if false]
 	return execute_args(args);
 }
 
