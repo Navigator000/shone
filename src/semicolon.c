@@ -12,9 +12,19 @@ int execute_sequence(char *line, int (*run)(char *)) {
 			if (*p != '\0')
 				continue;
 		}
-		// Only a quote with a matching partner hides a ';'
-		else if (quote == '\0' && (*p == '"' || *p == '\'') && strchr(p + 1, *p) != NULL)
+		// Only a quote with a matching partner hides a ';' or '#'
+		else if (quote == '\0' && (*p == '"' || *p == '\'') && strchr(p + 1, *p) != NULL) {
 			quote = *p;
+			continue;
+		}
+
+		else if (quote == '\0' && *p == '#' && (p == line || *(p - 1) == ' ' || *(p - 1) == '\t' || *(p - 1) == ';')) {
+			*p = '\0';
+		} 
+		// this looks mad confusing but essentially we check if quote is terminated, pointer to current character is
+		// '#', and then we check if p is the first character in line OR p-1 is a space OR p-1 is a tab 
+		// OR p-1 is a semicolon
+		// we then slime out the rest using \0
 
 		if (*p != '\0' && (*p != ';' || quote != '\0'))
 			continue;
