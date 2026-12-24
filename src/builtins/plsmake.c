@@ -7,13 +7,13 @@ static int makeFiles(char *files[], int file_count, char *flags, char *output) {
 		return 1;
 	}
 	// for plsmake all
-	else if (files == NULL && file_count == 0){
+	else if (files == NULL && file_count == 0) {
 		fprintf(fp, "CC := gcc\n");
 		fprintf(fp, "CFLAGS := %s\n", flags);
 		fprintf(fp, "TARGET := %s\n", output);
 		fprintf(fp, "SRCS := $(shell find . -type f \\( -name \"*.c\" -o -name \"*.cpp\" \\))\n");
 		fprintf(fp, "INCS := $(addprefix -I,$(shell find . -type f \\( -name \"*.h\" -o -name \"*.hpp\" \\) -exec dirname {} + | sort -u))\n");
-		fprintf(fp, "ifneq ($(filter %%.cpp,$(SRCS)),)\n"); //for C/C++
+		fprintf(fp, "ifneq ($(filter %%.cpp,$(SRCS)),)\n"); // for C/C++
 		fprintf(fp, "CC := g++\n");
 		fprintf(fp, "endif\n");
 		fprintf(fp, "\n\n");
@@ -25,7 +25,7 @@ static int makeFiles(char *files[], int file_count, char *flags, char *output) {
 		fclose(fp);
 		return 0;
 	}
-	else{
+	else {
 		fprintf(fp, "CC = gcc\n");
 		fprintf(fp, "CFLAGS = %s\n", flags);
 		fprintf(fp, "TARGET = %s\n", output);
@@ -59,13 +59,13 @@ int builtin_plsmake(char **args) {
 		printf("Syntax: plsmake" YELLOW " [file1.c] ... [fileN.c]" GREEN " as" YELLOW " <bin>" GREEN " with" YELLOW " <flag>" RESET " (or " GREEN "with" YELLOW " <flag>" GREEN " as" YELLOW " <bin>" RESET ")\n");
 		return 0;
 	}
-	else if (args[1] != NULL && strcmp(args[1], "all") == 0){
-		if (args[2] != NULL && strcmp(args[2], "with") == 0){
-			if (args[3] == NULL){
+	else if (args[1] != NULL && strcmp(args[1], "all") == 0) {
+		if (args[2] != NULL && strcmp(args[2], "with") == 0) {
+			if (args[3] == NULL) {
 				printf(RED "No flag provided (hint: use flagch to see usable flags)\n" RESET);
 				return 1;
 			}
-			else{
+			else {
 				if (strcmp(args[3], "safe") == 0) {
 					flags = "-Wall -Wextra -g -fsanitize=address";
 				}
@@ -85,7 +85,9 @@ int builtin_plsmake(char **args) {
 			}
 		}
 		printf("Writing to makefile...\n");
-		printf("Note: Compiled binary will be named ""main"". If you wish to change this, please go to Makefile and change TARGET.\n"); //lazy for now
+		printf("Note: Compiled binary will be named "
+		       "main"
+		       ". If you wish to change this, please go to Makefile and change TARGET.\n"); // lazy for now
 		makeFiles(NULL, 0, flags, output);
 		return 0;
 	}

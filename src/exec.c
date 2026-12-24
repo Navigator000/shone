@@ -29,11 +29,11 @@ static Builtin find_builtin(const char *name) {
 		const char *name;
 		Builtin run;
 	} builtins[] = {
-		{ "sayhi", builtin_sayhi },
-		{ "cd", builtin_cd },
-		{ "plsmake", builtin_plsmake },
-		{ "history", builtin_history },
-		{ "exit", builtin_exit },
+	    {"sayhi", builtin_sayhi},
+	    {"cd", builtin_cd},
+	    {"plsmake", builtin_plsmake},
+	    {"history", builtin_history},
+	    {"exit", builtin_exit},
 	};
 	for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
 		if (strcmp(name, builtins[i].name) == 0)

@@ -7,16 +7,16 @@ static const char *builtins[] = {"cd", "exit", "history", "plsmake", "sayhi", NU
 
 // POSIX utilities, plus sudo and pacman
 static const char *commands[] = {
-	"awk", "basename", "cat", "chgrp", "chmod", "chown", "cksum", "cmp", "comm",
-	"cp", "cut", "date", "dd", "df", "diff", "dirname", "du", "echo", "env",
-	"expr", "false", "find", "grep", "head", "id", "kill", "ln", "ls", "make",
-	"man", "mkdir", "mkfifo", "mv", "nice", "nohup", "od", "pacman", "paste",
-	"printf", "ps", "pwd", "rm", "rmdir", "sed", "sh", "sleep", "sort", "split",
-	"sudo", "tail", "tee", "test", "touch", "tr", "true", "tty", "uname", "uniq",
-	"wc", "who", "xargs", NULL};
+    "awk", "basename", "cat", "chgrp", "chmod", "chown", "cksum", "cmp", "comm",
+    "cp", "cut", "date", "dd", "df", "diff", "dirname", "du", "echo", "env",
+    "expr", "false", "find", "grep", "head", "id", "kill", "ln", "ls", "make",
+    "man", "mkdir", "mkfifo", "mv", "nice", "nohup", "od", "pacman", "paste",
+    "printf", "ps", "pwd", "rm", "rmdir", "sed", "sh", "sleep", "sort", "split",
+    "sudo", "tail", "tee", "test", "touch", "tr", "true", "tty", "uname", "uniq",
+    "wc", "who", "xargs", NULL};
 
 _Static_assert(sizeof(builtins) / sizeof(*builtins) + sizeof(commands) / sizeof(*commands) <= MAX_MATCHES,
-               "raise MAX_MATCHES");
+	       "raise MAX_MATCHES");
 
 // True if a command name belongs at buf[start]
 static bool isCommandPosition(const char *buf, int start, bool *allow_builtins) {

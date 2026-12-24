@@ -95,10 +95,9 @@ static int tokenize_line(char *line, char **args, int max_args) {
 	return count;
 } // never again
 
-
 static int execute_line(char *line) {
 	char *args[MAX_LINE / 2 + 1];
-	int count = tokenize_line(line, args, MAX_LINE / 2+1);
+	int count = tokenize_line(line, args, MAX_LINE / 2 + 1);
 	if (count <= 0)
 		return count < 0 ? 1 : 0; // this shit is a ternary: [condition] ? [val if true] : [val if false]
 	return execute_args(args);

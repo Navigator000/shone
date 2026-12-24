@@ -20,9 +20,9 @@ int execute_sequence(char *line, int (*run)(char *)) {
 
 		else if (quote == '\0' && *p == '#' && (p == line || *(p - 1) == ' ' || *(p - 1) == '\t' || *(p - 1) == ';')) {
 			*p = '\0';
-		} 
+		}
 		// this looks mad confusing but essentially we check if quote is terminated, pointer to current character is
-		// '#', and then we check if p is the first character in line OR p-1 is a space OR p-1 is a tab 
+		// '#', and then we check if p is the first character in line OR p-1 is a space OR p-1 is a tab
 		// OR p-1 is a semicolon
 		// we then slime out the rest using \0
 
