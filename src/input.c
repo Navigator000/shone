@@ -1,6 +1,4 @@
 #include "shone.h"
-#include <poll.h>
-#include <termios.h>
 
 static struct termios orig_termios;
 

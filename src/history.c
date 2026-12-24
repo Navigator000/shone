@@ -1,5 +1,4 @@
 #include "shone.h"
-#include <errno.h>
 
 #define HISTORY_FILE ".shone_history"
 #define HISTORY_PATH_SIZE 4096
