@@ -32,7 +32,7 @@ int execute_sequence(char *line, int (*run)(char *)) {
 		bool last = *p == '\0';
 		*p = '\0';
 		status = run(start);
-		if (last || !isOn)
+		if (last || status == SYNTAX_ERROR || !isOn)
 			break;
 		start = p + 1;
 	}

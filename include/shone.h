@@ -27,10 +27,11 @@
 #define RESET "\033[0m"
 /*===================*/
 
-/* max definitions */
+/* max definitions and other defs */
 #define MAX_HISTORY 100
 #define MAX_LINE 1024
 #define MAX_MATCHES 128 // tab-completion.c, tab-suggestion.c
+#define SYNTAX_ERROR 2
 /*===================*/
 
 /* structs and enums */

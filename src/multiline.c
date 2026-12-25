@@ -51,7 +51,7 @@ static int tokenize_line(char *line, char **args, int max_args) {
 		if (line[read_ind] == '#') { // check for comments
 			break;
 		}
-		
+
 		args[count++] = &line[write_ind];
 		QuoteState state = QUOTE_NONE;
 
@@ -111,8 +111,12 @@ static int tokenize_line(char *line, char **args, int max_args) {
 static int execute_line(char *line) {
 	char *args[MAX_LINE / 2 + 1];
 	int count = tokenize_line(line, args, MAX_LINE / 2 + 1);
-	if (count <= 0)
-		return count < 0 ? 1 : 0; // this shit is a ternary: [condition] ? [val if true] : [val if false]
+	if (count < 0){
+		return SYNTAX_ERROR;
+	}
+	if (count == 0){
+		return 0;
+	}
 	return execute_args(args);
 }
 
