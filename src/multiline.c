@@ -51,8 +51,21 @@ static int tokenize_line(char *line, char **args, int max_args) {
 		if (line[read_ind] == '#') { // check for comments
 			break;
 		}
+		
 		args[count++] = &line[write_ind];
-		QuoteState state = QUOTE_NONE; // declare a state 0 (QUOTE_NONE, meaning no quotes found. refer to shone.h for the full enum)
+		QuoteState state = QUOTE_NONE;
+
+		if (line[read_ind] == '"') {
+			state = QUOTE_DOUBLE;
+			line[write_ind++] = '\x01';
+			read_ind++;
+		}
+		else if (line[read_ind] == '\'') {
+			state = QUOTE_SINGLE;
+			line[write_ind++] = '\x01';
+			read_ind++;
+		}
+
 		while (line[read_ind] != '\0') {
 			char c = line[read_ind];
 			if (state == QUOTE_NONE) {

@@ -9,6 +9,11 @@ int parse_redirection(char **args, Redirect *redir) {
 		int kind = 0; // 1 input, 2 output, 3 append
 		char *path = NULL;
 		int consumed = 0;
+		
+		if (args[i][0] == '\x01') {
+    		args[i]++; /* strip sentinel and treat as normal literal argument */
+    		continue;
+		}
 
 		if (strcmp(args[i], "<") == 0) {
 			kind = 1;

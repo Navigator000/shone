@@ -1,5 +1,5 @@
 CC      = gcc
-CFLAGS  = -Wall -Wextra -O2 -Iinclude
+CFLAGS  = -Wall -Wextra -O2 -Iinclude -fsanitize=address
 SRCS    = $(wildcard src/*.c src/builtins/*.c)
 OBJS    = $(SRCS:.c=.o)
 TARGET  = shone
