@@ -12,9 +12,10 @@
 #include <stdbool.h>
 #include <signal.h>
 #include <sys/ioctl.h>
-#include <errno.h>
 #include <poll.h>
 #include <termios.h>
+#include <stdint.h>
+#include <errno.h>
 /*===================*/
 
 /* color definitions */
@@ -32,7 +33,9 @@
 #define MAX_LINE 1024
 #define MAX_MATCHES 128 // tab-completion.c, tab-suggestion.c
 #define SYNTAX_ERROR 2
-/*===================*/
+#define SHA256_HEX_SIZE (64 + 1)
+#define SHA256_BYTES_SIZE 32
+/*==============================*/
 
 /* structs and enums */
 typedef struct {
@@ -112,5 +115,9 @@ void completeTab(const char *prompt, char *buf, int *len, int *cursor);
 void showSuggestion(int column, const char *buf, int cursor);
 void clearSuggestion(void);
 /*==========================================================*/
+
+/* src/builtins/plschecksum.c */
+int builtin_plschecksum(char **args);
+/*=================================*/
 
 #endif

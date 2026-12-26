@@ -3,7 +3,7 @@
 #define WORD_BREAKS " \t\"|&<>"
 
 // Run by shone itself, so they don't work after a pipe or sudo
-static const char *builtins[] = {"cd", "exit", "history", "plsmake", "sayhi", NULL};
+static const char *builtins[] = {"cd", "exit", "history", "plsmake", "sayhi", "plschecksum", NULL};
 
 // POSIX utilities, plus sudo and pacman
 static const char *commands[] = {
