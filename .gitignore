@@ -8,3 +8,4 @@ release/
 shone
 main
 *.o
+*.txt

@@ -111,10 +111,10 @@ static int tokenize_line(char *line, char **args, int max_args) {
 static int execute_line(char *line) {
 	char *args[MAX_LINE / 2 + 1];
 	int count = tokenize_line(line, args, MAX_LINE / 2 + 1);
-	if (count < 0){
+	if (count < 0) {
 		return SYNTAX_ERROR;
 	}
-	if (count == 0){
+	if (count == 0) {
 		return 0;
 	}
 	return execute_args(args);
