@@ -35,7 +35,7 @@ static Builtin find_builtin(const char *name) {
 	    {"history", builtin_history},
 	    {"exit", builtin_exit},
 	    {"plschecksum", builtin_plschecksum},
-	    {"syntax", printHelp}};
+		{"syntax", builtin_printHelp}};
 	for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); ++i) {
 		if (strcmp(name, builtins[i].name) == 0)
 			return builtins[i].run;
