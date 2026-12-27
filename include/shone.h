@@ -120,4 +120,8 @@ void clearSuggestion(void);
 int builtin_plschecksum(char **args);
 /*=================================*/
 
+/*src/builtins/syntax.c*/
+int builtin_printHelp(char **args);
+/*=====================*/
+
 #endif

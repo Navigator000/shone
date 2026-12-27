@@ -34,7 +34,7 @@ int builtin_plschecksum(char **args) {
 		rewind(fp);
 
 		unsigned char *buf = malloc((size_t)size);
-        
+
 		if (!buf) {
 			fclose(fp);
 			printf(RED "shone: out of memory\n" RESET); // rare but shit happens innit
