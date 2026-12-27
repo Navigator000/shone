@@ -124,4 +124,8 @@ int builtin_plschecksum(char **args);
 int builtin_printHelp(char **args);
 /*=====================*/
 
+/* src/test.asm */
+int sayhi_asm(char **args); // im so sorry this is so useless but i had to do it
+/*========================*/
+
 #endif

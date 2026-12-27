@@ -30,6 +30,7 @@ static Builtin find_builtin(const char *name) {
 		Builtin run;
 	} builtins[] = {
 	    {"sayhi", builtin_sayhi},
+		{"sayhiasm", sayhi_asm},
 	    {"cd", builtin_cd},
 	    {"plsmake", builtin_plsmake},
 	    {"history", builtin_history},

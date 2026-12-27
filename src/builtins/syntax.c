@@ -2,6 +2,7 @@
 #include "shone.h"
 
 int builtin_printHelp(char **args) {
+	(void)args;
 	printf("shone syntax:\n");
 	printf("sayhi:          prints hii\n");
 	printf("plsmake:        generates makefiles on command\n");
