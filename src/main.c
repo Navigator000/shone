@@ -10,7 +10,7 @@ Credits to contributors:
 - maxlongartist
 - MonkeFaceMode
 - shrug26
-- Eljees 
+- Eljees
 
 =================================================================================================
 */

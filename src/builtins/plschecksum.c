@@ -5,31 +5,35 @@
 #include "lonesha256.h"
 #pragma GCC diagnostic pop
 
-int builtin_plschecksum(char **args) {
+int run_plschecksum(char **args) {
+	return builtin_plschecksum(args).returnCode;
+}
+
+createSHA builtin_plschecksum(char **args) {
 	unsigned char hash[32];
 
 	if (args[1] == NULL) {
 		printf(RED "shone: no args entered for plschecksum\n" RESET);
-		return 1;
+		return (createSHA){.returnCode = 1, .hex = {0}};
 	}
 
 	if (strcmp(args[1], "-f") == 0) {
 		if (args[2] == NULL) {
 			printf(RED "shone: no file added\n" RESET);
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 
 		FILE *fp = fopen(args[2], "rb");
 		if (!fp) {
 			printf(RED "shone: file not found\n" RESET);
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 
 		fseek(fp, 0, SEEK_END);
 		long size = ftell(fp);
 		if (size < 0) {
 			fclose(fp);
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 		rewind(fp);
 
@@ -38,7 +42,7 @@ int builtin_plschecksum(char **args) {
 		if (!buf) {
 			fclose(fp);
 			printf(RED "shone: out of memory\n" RESET); // rare but shit happens innit
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 
 		size_t bytes_read = fread(buf, 1, (size_t)size, fp);
@@ -47,7 +51,7 @@ int builtin_plschecksum(char **args) {
 		if (lonesha256(hash, buf, bytes_read) != 0) {
 			free(buf);
 			printf(RED "shone: sha256 failed\n" RESET);
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 		free(buf);
 	}
@@ -62,16 +66,15 @@ int builtin_plschecksum(char **args) {
 
 		if (lonesha256(hash, (const unsigned char *)combined, strlen(combined)) != 0) {
 			printf(RED "shone: sha256 failed\n" RESET);
-			return 1;
+			return (createSHA){.returnCode = 1, .hex = {0}};
 		}
 	}
-
-	char hex[65];
+	createSHA result = {.returnCode = 0};
 	for (int j = 0; j < 32; j++) {
-		sprintf(hex + (j * 2), "%02x", hash[j]); // print for mortals because we are not truly high
+		sprintf(result.hex + (j * 2), "%02x", hash[j]); // print for mortals because we are not truly high
 	} // enough to understand such a complex language
-	hex[64] = '\0'; // the ending needs to be a null terminator otherwise it just becomes garbage
+	result.hex[64] = '\0'; // the ending needs to be a null terminator otherwise it just becomes garbage
 
-	printf("%s\n", hex); // yay for the human
-	return 0;
+	printf("%s\n", result.hex); // yay for the human
+	return result;
 }

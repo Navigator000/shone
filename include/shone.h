@@ -49,6 +49,12 @@ typedef enum {
 	QUOTE_SINGLE,
 	QUOTE_DOUBLE
 } QuoteState;
+
+typedef struct {
+	int returnCode;
+	char hex[65];
+} createSHA;
+
 /*===================*/
 
 /* important variables */
@@ -117,7 +123,8 @@ void clearSuggestion(void);
 /*==========================================================*/
 
 /* src/builtins/plschecksum.c */
-int builtin_plschecksum(char **args);
+int run_plschecksum(char **args);
+createSHA builtin_plschecksum(char **args);
 /*=================================*/
 
 /*src/builtins/syntax.c*/
