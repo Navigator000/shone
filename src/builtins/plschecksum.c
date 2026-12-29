@@ -17,6 +17,10 @@ createSHA builtin_plschecksum(char **args) {
 		return (createSHA){.returnCode = 1, .hex = {0}};
 	}
 
+	if (args[1] != NULL && strcmp(args[1], "help") == 0){
+		printf("syntax: plschecksum " GREEN "-f | string " YELLOW "<file>\n" RESET );
+	}
+
 	if (strcmp(args[1], "-f") == 0) {
 		if (args[2] == NULL) {
 			printf(RED "shone: no file added\n" RESET);

@@ -8,7 +8,7 @@ int builtin_verifyChkSm(char **args) {
 	}
 
 	if (args[1] != NULL && strcmp(args[1], "help") == 0){
-		printf("syntax: plsverify" GREEN "<expected_hash>" YELLOW "[-f <file> | <text>]\n" RESET);
+		printf("syntax: plsverify " GREEN "<expected_hash> " YELLOW "[-f <file> | <text>]\n" RESET);
 		return 1;
 	}
 
