@@ -131,8 +131,11 @@ createSHA builtin_plschecksum(char **args);
 int builtin_printHelp(char **args);
 /*=====================*/
 
-/* src/test.asm */
+/* src/sayhi_asm.s*/
 int sayhi_asm(char **args); // im so sorry this is so useless but i had to do it
 /*========================*/
+
+/* src/builtins/plsverify.c */
+int builtin_verifyChkSm(char **args);
 
 #endif

@@ -50,7 +50,7 @@ int builtin_plsmake(char **args) {
 	char *flags = "-Wall -Wextra -g -fsanitize=address";
 	char *output = "main";
 	int i = 1;
-	if (args[1] != NULL && strcmp(args[1], "flagch") == 0) {
+	if (args[1] != NULL && strcmp(args[1], "help") == 0) {
 		printf("predefined flags:\n");
 		printf("safe:		gcc -Wall -Wextra -g -fsanitize=address\n");
 		printf("fast:		gcc -O2\n");
@@ -62,7 +62,7 @@ int builtin_plsmake(char **args) {
 	else if (args[1] != NULL && strcmp(args[1], "all") == 0) {
 		if (args[2] != NULL && strcmp(args[2], "with") == 0) {
 			if (args[3] == NULL) {
-				printf(RED "No flag provided (hint: use flagch to see usable flags)\n" RESET);
+				printf(RED "shone: no flag provided (hint: use help to see usable flags)\n" RESET);
 				return 1;
 			}
 			else {
