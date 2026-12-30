@@ -18,6 +18,7 @@ Before submitting a PR, verify your changes compile cleanly with warnings enable
 ```bash
 gcc -Wall -Wextra -g -fsanitize=address,undefined -o shone_test *.c
 ```
+You can also compile using the Makefile provided since it has much of the same flags.
 
 ## Pull Request Checklist
 1. Keep changes focused on a single feature or bug fix.

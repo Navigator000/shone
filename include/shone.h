@@ -50,12 +50,33 @@ typedef enum {
 	QUOTE_DOUBLE
 } QuoteState;
 
-typedef struct {
+typedef struct { /* plschecksum.c */
 	int returnCode;
 	char hex[65];
 } createSHA;
 
-/*===================*/
+typedef enum {
+    BLACK_COLOR,
+    RED_COLOR,
+    GREEN_COLOR,
+    YELLOW_COLOR,
+    BLUE_COLOR,
+    GRAY_COLOR,
+    RESET_COLOR
+} colors;
+
+
+const char *COLOR_CODES[] = {
+    "\033[30m", // BLACK_COLOR
+    "\033[31m", // RED
+    "\033[32m", // GREEN
+    "\033[33m", // YELLOW
+    "\033[34m", // BLUE
+    "\033[90m", // GRAY
+    "\033[0m"   // RESET
+};
+
+// Usage: printf("%sHello%s\n", COLOR_CODES[RED], COLOR_CODES[RESET]);
 
 /* important variables */
 extern volatile sig_atomic_t isOn;
